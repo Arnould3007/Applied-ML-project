@@ -19,6 +19,7 @@ python src/data_audit.py
 
 ## Working rules
 
+- Everything in the repository is written in English: code, comments, notebooks, reports and commit messages.
 - One logical step per commit, with a message that says why.
 - The locked test set is not used to choose between models.
 - Raw data is read-only; every cleaning step lives in code.
