@@ -9,6 +9,20 @@ Goal: build a fraud model on `carclaims.csv` (15,420 insurance claims, 33 column
 - `reports/`: written findings.
 - `notebooks/`: experiments (added later).
 
+## Roadmap
+
+| Step | What | Status |
+|---|---|---|
+| 0 | Repository, data audit, exploration notebook | Done |
+| 1 | Problem framing (`reports/problem_framing.md`) | To do |
+| 2 | Evidence: tests, confidence intervals, imbalance (notebook 02) | Started |
+| 3 | Cleaning code and evaluation protocol (`src/`) | To do |
+| 4 | Model comparison: Logistic Regression, SVM, XGBoost, stacking | To do |
+| 5 | Decision: calibration, threshold, weak slices | To do |
+| 6 | Explanation with SHAP | To do |
+| 7 | Pipeline, MLflow, FastAPI | To do |
+| 8 | Oral defence (`reports/presentation_plan.md`) | Started |
+
 ## Reproduce
 
 ```bash
