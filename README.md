@@ -1,0 +1,24 @@
+# Claims fraud project (Applied ML, Albert School)
+
+Goal: build a fraud model on `carclaims.csv` (15,420 insurance claims, 33 columns, target `FraudFound`) and defend the whole decision: problem framing, evaluation protocol, model choice, threshold, explanation.
+
+## Layout
+
+- `data/raw/carclaims.csv`: original file, never edited.
+- `src/`: reusable code (audit, preprocessing, models).
+- `reports/`: written findings.
+- `notebooks/`: experiments (added later).
+
+## Reproduce
+
+```bash
+python -m venv .venv
+python -m pip install -r requirements.txt
+python src/data_audit.py
+```
+
+## Working rules
+
+- One logical step per commit, with a message that says why.
+- The locked test set is not used to choose between models.
+- Raw data is read-only; every cleaning step lives in code.
