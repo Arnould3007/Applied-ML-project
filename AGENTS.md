@@ -1,0 +1,44 @@
+# Context for AI assistants working on this repository
+
+Read this first, then `README.md`. Update the "Where we are" section and the README roadmap when you finish a step.
+
+## Project
+
+Claims fraud project for the Applied ML course (Albert School), done by a team of three.
+Data: `data/raw/carclaims.csv`, 15,420 insurance claims, 32 predictors and the target `FraudFound` (923 frauds = 5.99%).
+Graded on: a fair comparison of models under one protocol (Logistic Regression, SVM, XGBoost, stacking), reproducibility (scikit-learn Pipeline, MLflow, Git history), the decision (calibration, threshold, weak slices, SHAP, FastAPI), and a 10-minute oral defence followed by 5 minutes of questions.
+
+## Where we are
+
+- Done: data audit (`reports/data_audit.md`), exploration notebook 01, evidence notebook 02 with its report (`reports/evidence.md`).
+- In progress: the shared base. `src/clean.py` is done. The preprocessing pipeline and the evaluation protocol (split, folds, metric) in `src/` come next.
+- Next: model comparison (each model in its own notebook, logged in MLflow), then the decision part.
+
+## Rules
+
+- Write everything in English: code, comments, notebooks, commit messages.
+- One branch per task, merged through a Pull Request with "Create a merge commit" (not squash: individual history is graded).
+- Commit notebooks without outputs. Use `git add <file>`, never `git add .`.
+- Keep new documentation short. Do not add planning files unless asked.
+- The raw data is read-only. Cleaning lives in code, never in an edited copy of the CSV.
+- Protocol shared by every model: locked test set of 20% (`random_state=42`, stratified) that is never used to choose a model; `StratifiedKFold(5, shuffle=True, random_state=42)` on the rest; metric Average Precision.
+- Do not judge with accuracy: "never fraud" already scores 94%. A model with no skill has an AP of about 0.06.
+- Learned steps (imputation, scaling, encoding) must stay inside the Pipeline so they are refit on each fold.
+
+## Use the shared code
+
+```python
+import sys
+sys.path.append("..")  # only from a notebook in notebooks/
+from src.clean import load_xy
+
+X, y = load_xy()  # cleaned predictors and 0/1 target
+```
+
+Two cleaning decisions are still open and are switches: `age_zero` ("flag" by default, or "keep") and `drop_vehicle_category` (False by default). We will choose by comparing the 5-fold AP of a Logistic Regression under each variant. Do not change the defaults without telling the team.
+
+## Things to know before modelling
+
+- Data issues are listed in `reports/data_audit.md`: Age = 0 on 320 rows, age brackets shifted, `PolicyType` contradicting `VehicleCategory`, `PolicyNumber` being a row number, fraud rate drifting by year (6.7% in 1994 to 5.2% in 1996).
+- The strongest columns are the coverage columns (`BasePolicy`, `PolicyType`) and `Fault`; they overlap. See `reports/evidence.md`.
+- Open questions, still unanswered by the teacher: the meaning of `Age` = 0 and of the age brackets; which of `PolicyType` and `VehicleCategory` is wrong; whether `Year` is the accident or claim year; which columns are known when a claim is filed (`Fault`, `PoliceReportFiled`, `NumberOfSuppliments`, `RepNumber` are suspects for leakage).

@@ -4,6 +4,7 @@ Goal: build a fraud model on `carclaims.csv` (15,420 insurance claims, 33 column
 
 ## Layout
 
+- `AGENTS.md`: context and rules for AI assistants (read it first).
 - `data/raw/carclaims.csv`: original file, never edited.
 - `src/`: reusable code (audit, preprocessing, models).
 - `reports/`: written findings.
