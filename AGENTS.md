@@ -11,8 +11,8 @@ Graded on: a fair comparison of models under one protocol (Logistic Regression, 
 ## Where we are
 
 - Done: data audit (`reports/data_audit.md`), exploration notebook 01, evidence notebook 02 with its report (`reports/evidence.md`).
-- In progress: the shared base. `src/clean.py` is done. The preprocessing pipeline and the evaluation protocol (split, folds, metric) in `src/` come next.
-- Next: model comparison (each model in its own notebook, logged in MLflow), then the decision part.
+- Done: the shared base in `src/` (`clean.py`, `preprocessing.py`, `protocol.py`) and notebook 03, which tests the two cleaning switches. The reference Logistic Regression scores an Average Precision of about 0.155 (mean of 5 folds, std 0.015); the no-skill floor is 0.06. The switches do not change the score, so the choice is open.
+- Next: model comparison (each model in its own notebook, logged in MLflow, compared with the reference above), then the decision part.
 
 ## Rules
 
@@ -33,6 +33,12 @@ sys.path.append("..")  # only from a notebook in notebooks/
 from src.clean import load_xy
 
 X, y = load_xy()  # cleaned predictors and 0/1 target
+
+from src.protocol import split_dev_locked, cv_scores
+from src.preprocessing import build_pipeline
+
+X_dev, X_locked, y_dev, y_locked = split_dev_locked(X, y)
+scores = cv_scores(build_pipeline(your_model, X_dev), X_dev, y_dev)  # 5 Average Precision scores
 ```
 
 Two cleaning decisions are still open and are switches: `age_zero` ("flag" by default, or "keep") and `drop_vehicle_category` (False by default). We will choose by comparing the 5-fold AP of a Logistic Regression under each variant. Do not change the defaults without telling the team.
