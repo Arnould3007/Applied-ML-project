@@ -15,7 +15,7 @@ Goal: build a fraud model on `carclaims.csv` (15,420 insurance claims, 33 column
 | Step | What | Status |
 |---|---|---|
 | 0 | Repository, data audit, exploration notebook | Done |
-| 1 | Problem framing (`reports/problem_framing.md`) | To do |
+| 1 | Problem framing ([`reports/problem_framing.md`](reports/problem_framing.md)), costs are illustrative | Draft |
 | 2 | Evidence: imbalance, confidence intervals and chi-squared tests (notebook 02), results in [`reports/evidence.md`](reports/evidence.md) | Done |
 | 3 | Cleaning code and evaluation protocol (`src/`) | To do |
 | 4 | Model comparison: Logistic Regression, SVM, XGBoost, stacking | To do |

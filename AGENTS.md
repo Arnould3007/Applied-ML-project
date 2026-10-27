@@ -10,7 +10,7 @@ Graded on: a fair comparison of models under one protocol (Logistic Regression, 
 
 ## Where we are
 
-- Done: data audit (`reports/data_audit.md`), exploration notebook 01, evidence notebook 02 with its report (`reports/evidence.md`).
+- Done: data audit (`reports/data_audit.md`), exploration notebook 01, evidence notebook 02 with its report (`reports/evidence.md`), a draft of the problem framing (`reports/problem_framing.md`: the decision is which claims to investigate; costs are illustrative assumptions, the break-even threshold is `c / L`).
 - Done: the shared base in `src/` (`clean.py`, `preprocessing.py`, `protocol.py`) and notebook 03, which tests the two cleaning switches. The reference Logistic Regression scores an Average Precision of about 0.155 (mean of 5 folds, std 0.015); the no-skill floor is 0.06. The switches do not change the score, so the choice is open.
 - Done: SVM (notebook 04, merged): linear SVM AP 0.148 (below the reference on all 5 folds); RBF SVM AP 0.166 (std 0.010, above the reference on 5 folds out of 5, corrected t-test p = 0.07, so suggestive only). `src/tracking.py` is the shared MLflow helper.
 - Next: XGBoost, then stacking (it combines the other models, so it comes last), then the decision part (calibration, threshold, SHAP, API).
