@@ -12,7 +12,8 @@ Graded on: a fair comparison of models under one protocol (Logistic Regression, 
 
 - Done: data audit (`reports/data_audit.md`), exploration notebook 01, evidence notebook 02 with its report (`reports/evidence.md`).
 - Done: the shared base in `src/` (`clean.py`, `preprocessing.py`, `protocol.py`) and notebook 03, which tests the two cleaning switches. The reference Logistic Regression scores an Average Precision of about 0.155 (mean of 5 folds, std 0.015); the no-skill floor is 0.06. The switches do not change the score, so the choice is open.
-- Next: model comparison (each model in its own notebook, logged in MLflow, compared with the reference above), then the decision part.
+- Done: SVM (notebook 04, merged): linear SVM AP 0.148 (below the reference on all 5 folds); RBF SVM AP 0.166 (std 0.010, above the reference on 5 folds out of 5, corrected t-test p = 0.07, so suggestive only). `src/tracking.py` is the shared MLflow helper.
+- Next: XGBoost, then stacking (it combines the other models, so it comes last), then the decision part (calibration, threshold, SHAP, API).
 
 ## Rules
 
@@ -39,7 +40,13 @@ from src.preprocessing import build_pipeline
 
 X_dev, X_locked, y_dev, y_locked = split_dev_locked(X, y)
 scores = cv_scores(build_pipeline(your_model, X_dev), X_dev, y_dev)  # 5 Average Precision scores
+
+# Same folds, and the run is logged in the shared MLflow experiment "fraud-claims":
+from src.tracking import evaluate
+scores, best_params = evaluate("my_model", your_model, X_dev, y_dev, grid={"model__max_depth": [2, 3]})  # grid optional, nested
 ```
+
+MLflow stores live in `mlruns/` (ignored by git), so each person has their own. Compare models through the printed fold scores, and re-run every model in one store at the end.
 
 Two cleaning decisions are still open and are switches: `age_zero` ("flag" by default, or "keep") and `drop_vehicle_category` (False by default). We will choose by comparing the 5-fold AP of a Logistic Regression under each variant. Do not change the defaults without telling the team.
 
