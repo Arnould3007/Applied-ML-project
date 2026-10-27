@@ -6,7 +6,8 @@ Point 1 of the project brief. Everything below comes from `notebooks/02_evidence
 
 1. Measured the fraud rate and how precisely it is known (95% confidence interval).
 2. Showed why accuracy fails on this data, measured the score of a model with no skill, and checked that stratified folds keep the fraud share stable.
-3. Compared the fraud rate across the groups of every column, each with its confidence interval. We did not run hypothesis tests: a group is called "clearly different" when its whole interval lies above or below the overall rate.
+3. Compared the fraud rate across the groups of every column, each with its confidence interval. A group is called "clearly different" when its whole interval lies above or below the overall rate.
+4. Tested every column against fraud with a chi-squared test of independence, measured the strength of each link with Cramér's V, and corrected the p-values for the 30 tests (Benjamini-Hochberg, 5%).
 
 ## Key numbers
 
@@ -22,6 +23,9 @@ Point 1 of the project brief. Everything below comes from `notebooks/02_evidence
 | Coverage type | Liability 0.7%, Collision 7.3%, All Perils 10.2% |
 | Who is at fault | third party 0.9%, policyholder 7.9% |
 | Groups clearly different from the average | 50 of 184 (about 9 would be flagged by chance alone) |
+| Columns linked to fraud (chi-squared, corrected) | 20 of the 30 testable columns |
+| Strength of the links (Cramér's V) | `PolicyType` 0.168, `BasePolicy` 0.162, `VehicleCategory` 0.137, `Fault` 0.131; every other column 0.07 or below |
+| Columns with no evidence of a link | `RepNumber`, `DayOfWeek`, `DayOfWeekClaimed`, `PoliceReportFiled`, `WeekOfMonthClaimed`, `WeekOfMonth`, `NumberOfCars`, `DriverRating`, `WitnessPresent`, `MaritalStatus` |
 
 ## What it means for evaluation
 
@@ -41,5 +45,7 @@ Point 1 of the project brief. Everything below comes from `notebooks/02_evidence
 
 - These are associations, not causes.
 - Many groups are examined, so small differences (for example by month) may be chance.
+- With 15,420 claims even a very weak link can be significant (a Cramér's V of 0.02 passes). Judge how much a column matters with V, not with the p-value.
+- `Days:Policy-Claim` could not be tested: only one of its groups has enough claims. Groups too small for a reliable test were pooled or left out (the notebook reports how many claims).
 - We still need to confirm which columns are known when a claim is filed (for example `Fault`). A column filled in after the claim would leak the outcome. This is an open question for the teacher.
 - Numeric columns are treated as categories, and `Age` is grouped into brackets.
