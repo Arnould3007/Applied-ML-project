@@ -19,7 +19,7 @@ Goal: build a fraud model on `carclaims.csv` (15,420 insurance claims, 33 column
 | 2 | Evidence: imbalance, confidence intervals and chi-squared tests (notebook 02), results in [`reports/evidence.md`](reports/evidence.md) | Done |
 | 3 | Cleaning code and evaluation protocol (`src/`) | To do |
 | 4 | Model comparison: Logistic Regression, SVM, XGBoost, stacking | To do |
-| 5 | Decision: calibration, threshold, weak slices | To do |
+| 5 | Decision: calibration, threshold, weak slices | Started (threshold lab, notebook 05) |
 | 6 | Explanation with SHAP | To do |
 | 7 | Pipeline, MLflow, FastAPI | To do |
 | 8 | Oral defence (`reports/presentation_plan.md`) | Started |
