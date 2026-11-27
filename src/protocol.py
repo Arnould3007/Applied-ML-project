@@ -6,6 +6,21 @@ TEST_SIZE = 0.20
 N_FOLDS = 5
 SCORING = "average_precision"
 
+# Columns that may only be known after the claim is filed (see the teacher's data dictionary).
+LEAKAGE_SUSPECTS = ["Fault", "PoliceReportFiled", "NumberOfSuppliments", "RepNumber"]
+
+# Columns removed from every model. Empty until the team decides which suspects are not known at filing time.
+DROP_COLS = []
+
+
+def drop_cols(X, cols=None):
+    """Return X without the columns in `cols` (DROP_COLS by default). Rows and their order are unchanged."""
+    cols = DROP_COLS if cols is None else list(cols)
+    unknown = sorted(set(cols) - set(X.columns))
+    if unknown:
+        raise KeyError(f"Columns not in X: {unknown}")
+    return X.drop(columns=cols)
+
 
 def split_dev_locked(X, y):
     """Return X_dev, X_locked, y_dev, y_locked. The locked part is never used to choose a model."""
