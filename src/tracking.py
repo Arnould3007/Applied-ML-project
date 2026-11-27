@@ -33,7 +33,7 @@ def log_run(run_name, model, scores, grid=None, best_params=None, dropped=None):
     with mlflow.start_run(run_name=run_name):
         mlflow.log_params(model.get_params())
         mlflow.log_params({"grid": str(grid), "inner_folds": INNER_FOLDS, "outer_folds": N_FOLDS, "seed": SEED})
-        mlflow.log_param("dropped_columns", ",".join(dropped or []) or "none")
+        mlflow.log_param("dropped_suspects", ",".join(dropped or []) or "none")
         mlflow.log_params({f"best_{key}": value for key, value in (best_params or {}).items()})
         for fold, score in enumerate(scores, start=1):
             mlflow.log_metric("ap_fold", score, step=fold)
