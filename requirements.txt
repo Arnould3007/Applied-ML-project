@@ -6,4 +6,4 @@ seaborn
 jupyter
 mlflow
 scipy
-xgboost
+xgboost==3.4.1  # pinned: another version can change the scores

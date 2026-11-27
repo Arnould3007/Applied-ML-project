@@ -6,7 +6,7 @@ Read this first, then `README.md`. Update the "Where we are" section and the REA
 
 Claims fraud project for the Applied ML course (Albert School), done by a team of three.
 Data: `data/raw/carclaims.csv`, 15,420 insurance claims, 32 predictors and the target `FraudFound` (923 frauds = 5.99%).
-Graded on: a fair comparison of models under one protocol (Logistic Regression, SVM, XGBoost, stacking), reproducibility (scikit-learn Pipeline, MLflow, Git history), the decision (calibration, threshold, weak slices, SHAP, FastAPI), and a 10-minute oral defence followed by 5 minutes of questions.
+Graded on: a fair comparison of models under one protocol (Logistic Regression, SVM, XGBoost, stacking), reproducibility (scikit-learn Pipeline, MLflow, Git history), the decision (calibration, threshold, weak slices, SHAP; FastAPI is out of scope, confirmed by the teacher), a PyTorch MLP for the Neural Networks course compared on the same protocol, and a 10-minute oral defence followed by 5 minutes of questions.
 
 ## Where we are
 
@@ -14,7 +14,9 @@ Graded on: a fair comparison of models under one protocol (Logistic Regression, 
 - Done: the shared base in `src/` (`clean.py`, `preprocessing.py`, `protocol.py`) and notebook 03, which tests the two cleaning switches. The reference Logistic Regression scores an Average Precision of about 0.155 (mean of 5 folds, std 0.015); the no-skill floor is 0.06. The switches do not change the score, so the choice is open.
 - Done: SVM (notebook 04, merged): linear SVM AP 0.148 (below the reference on all 5 folds); RBF SVM AP 0.166 (std 0.010, above the reference on 5 folds out of 5, corrected t-test p = 0.07, so suggestive only). `src/tracking.py` is the shared MLflow helper.
 - Done: threshold lab (notebook 05, Session 1 tools: confusion matrix, cost formula, capacity, threshold sweep) with the reference Logistic Regression. Finding: the best threshold does not match `c / L`, so the scores are not well calibrated; the calibration check comes next (reliability diagram, Brier score, then Platt or isotonic as in Session 6).
-- Next: XGBoost, then stacking (it combines the other models, so it comes last), then calibration, weak slices, SHAP and the API.
+- Done: XGBoost (notebook 06): nested AP 0.224 (std 0.030), above every other model on 5 folds out of 5; against the tuned Logistic Regression +0.070 (95% interval +0.02 to +0.12, corrected p = 0.016, Holm 0.04). `scale_pos_weight` = 1 in every fold; most frequent configuration `max_depth=3`, `learning_rate=0.05`, 200 trees. `src/compare.py` gives the paired test, its interval and the Holm adjustment.
+- Done: `DROP_COLS` and `drop_cols` in `src/protocol.py` remove the leakage suspects (`Fault`, `PoliceReportFiled`, `NumberOfSuppliments`, `RepNumber`) from every model. The list stays empty until the team decides which ones are known when a claim is filed.
+- Next: leakage test (notebook 06 rerun with `Fault` and the other suspects dropped), stacking, the PyTorch MLP, then calibration, weak slices and SHAP.
 
 ## Rules
 
