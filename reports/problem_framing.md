@@ -1,15 +1,23 @@
 # Problem framing: how the score supports a decision
 
-Draft. The file has no claim amounts, so every cost below is an **illustrative assumption** to be confirmed or replaced by the team (and the teacher). The structure and the break-even logic hold whatever the numbers.
+Draft. The file has no claim amounts, so every cost below is an **illustrative assumption** to be confirmed or replaced by the team (and the teacher). The structure and the break-even logic hold whatever the numbers. Notebook 05 refines them: orders of magnitude from public sources, a share `d` of investigated frauds actually confirmed (threshold `c / (d x L)`), and a capacity counted in investigators.
 
 ## The decision
 
 A European insurer receives claims. Claims handlers can open an **investigation** on a claim, but they cannot investigate all of them. The model gives each new claim a fraud score at the moment the claim is filed, so the handlers can **choose which claims to investigate first**.
 
 - **Unit:** one claim. **Target:** `FraudFound` (1 = fraud, 5.99% of claims).
-- **Prediction moment:** when the claim is filed. Only columns known at that moment may be used (open question: `Fault`, `PoliceReportFiled`, `NumberOfSuppliments`, `RepNumber` must be checked).
+- **Prediction moment:** when the claim is filed. Only columns known at that moment may be used (see "Columns known at filing" below).
 - **Action:** open an investigation on the claims with the highest scores.
 - **Capacity (assumption):** handlers can investigate at most 10% of claims, about 1,542 claims over the whole file.
+
+## Columns known at filing (team decision)
+
+The teacher's data dictionary flags four columns that may only be known after a claim enters the workflow.
+
+- `PoliceReportFiled`, `NumberOfSuppliments` and `RepNumber` are **dropped** from every model (`DROP_COLS` in `src/protocol.py`). The leakage test (notebook 08) shows they cost nothing measurable.
+- `Fault` is **kept**, read as the fault **presumed when the claim is filed**: the claim form describes the circumstances of the accident, so a first view of who is at fault exists at filing. This is an **assumption**. If the column records the fault established later, possibly after the investigation that found the fraud, it is leakage.
+- Because `Fault` carries most of the signal (notebook 08: XGBoost falls from 0.224 to 0.146 without it), every decision result is also shown **without `Fault`**, as a sensitivity analysis (notebook 05). Without it, XGBoost's lead over the Logistic Regression becomes small.
 
 ## What each outcome means (positive = fraud)
 
