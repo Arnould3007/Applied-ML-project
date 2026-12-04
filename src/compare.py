@@ -14,13 +14,17 @@ def compare(scores, baseline_scores):
 
     The training parts of the folds overlap, so a plain paired t-test is too optimistic: the variance of the
     differences is inflated by 1/k + n_test/n_train. With five folds the test has little power, so the p-value is
-    reported, not used as a pass/fail rule.
+    reported, not used as a pass/fail rule, and the 95% interval of the mean difference is reported with it.
     """
     delta = np.asarray(scores) - np.asarray(baseline_scores)
     k = len(delta)
-    t_stat = delta.mean() / np.sqrt((1 / k + TEST_TRAIN_RATIO) * delta.var(ddof=1))
+    std_error = np.sqrt((1 / k + TEST_TRAIN_RATIO) * delta.var(ddof=1))
+    t_stat = delta.mean() / std_error
+    half_width = stats.t.ppf(0.975, df=k - 1) * std_error
     return {
         "mean difference": delta.mean(),
+        "95% CI low": delta.mean() - half_width,
+        "95% CI high": delta.mean() + half_width,
         "folds better": int((delta > 0).sum()),
         "corrected t": t_stat,
         "two-sided p-value": 2 * stats.t.sf(abs(t_stat), df=k - 1),
