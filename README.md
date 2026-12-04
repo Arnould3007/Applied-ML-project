@@ -18,7 +18,7 @@ Goal: build a fraud model on `carclaims.csv` (15,420 insurance claims, 33 column
 | 1 | Problem framing ([`reports/problem_framing.md`](reports/problem_framing.md)), costs are illustrative | Draft |
 | 2 | Evidence: imbalance, confidence intervals and chi-squared tests (notebook 02), results in [`reports/evidence.md`](reports/evidence.md) | Done |
 | 3 | Cleaning code and evaluation protocol (`src/`) | Done |
-| 4 | Model comparison: Logistic Regression, SVM, XGBoost, stacking, PyTorch MLP | Started (SVM notebook 04, XGBoost notebook 06) |
+| 4 | Model comparison: Logistic Regression, SVM, XGBoost, stacking, PyTorch MLP | Started (SVM notebook 04, XGBoost notebook 06, MLP notebook 07) |
 | 5 | Decision: calibration, threshold, weak slices | Started (threshold lab, notebook 05) |
 | 6 | Explanation with SHAP | To do |
 | 7 | Pipeline and MLflow (FastAPI is out of scope) | Started (`src/preprocessing.py`, `src/tracking.py`) |
