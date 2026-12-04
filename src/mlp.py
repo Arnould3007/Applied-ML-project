@@ -117,8 +117,9 @@ class TorchMLPClassifier(ClassifierMixin, BaseEstimator):
         linears = [m for m in self.model_ if isinstance(m, nn.Linear)]
         linear = list(zip([f"hidden{i}" for i in range(1, len(linears))] + ["output"], linears))
 
-        self.history_ = {"epoch": [], "batch_loss": [], "train_loss": [], "val_loss": [], "train_ap": [],
-                         "val_ap": [], "lr": []}
+        self.history_ = {"epoch": [], "batch_loss": [], "train_loss": [], "val_loss": [], "val_logloss": [],
+                         "train_ap": [], "val_ap": [], "lr": []}
+        unweighted = nn.BCEWithLogitsLoss()  # plain log loss: comparable across weighting schemes
         self.history_.update({f"grad_norm_{name}": [] for name, _ in linear})
         self.val_y_ = y_val.astype(int)
         val_proba = [torch.sigmoid(self._logits(X_val)).numpy()]  # epoch 0: before any update
@@ -144,6 +145,7 @@ class TorchMLPClassifier(ClassifierMixin, BaseEstimator):
             h["batch_loss"].append(float(np.mean(batch_losses)))
             h["train_loss"].append(criterion(train_logits, y_tr_t).item())
             h["val_loss"].append(criterion(val_logits, y_val_t).item())
+            h["val_logloss"].append(unweighted(val_logits, y_val_t).item())
             h["train_ap"].append(average_precision_score(y_tr, train_logits.numpy()))
             h["val_ap"].append(average_precision_score(y_val, val_logits.numpy()))
             h["lr"].append(optimizer.param_groups[0]["lr"])
