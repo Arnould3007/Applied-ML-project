@@ -20,7 +20,7 @@ Goal: build a fraud model on `carclaims.csv` (15,420 insurance claims, 33 column
 | 3 | Cleaning code and evaluation protocol (`src/`) | Done |
 | 4 | Model comparison: Logistic Regression, SVM, XGBoost, stacking, PyTorch MLP | Started (SVM notebook 04, XGBoost notebook 06, MLP notebook 07, stacking notebook 10) |
 | 5 | Decision: calibration, threshold, weak slices | Done (notebook 05) |
-| 6 | Explanation with SHAP | To do |
+| 6 | Explanation with SHAP | Done (notebook 09) |
 | 7 | Pipeline and MLflow (FastAPI is out of scope) | Started (`src/preprocessing.py`, `src/tracking.py`) |
 | 8 | Oral defence (`reports/presentation_plan.md`) | Started |
 
