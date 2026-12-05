@@ -9,8 +9,10 @@ SCORING = "average_precision"
 # Columns that may only be known after the claim is filed (see the teacher's data dictionary).
 LEAKAGE_SUSPECTS = ["Fault", "PoliceReportFiled", "NumberOfSuppliments", "RepNumber"]
 
-# Columns removed from every model. Empty until the team decides which suspects are not known at filing time.
-DROP_COLS = []
+# Columns removed from every model: the suspects only known after the claim is filed. `Fault` is kept, read as the
+# fault presumed when the claim is filed (team decision, reports/problem_framing.md); notebooks 05 and 08 show the
+# results without it, as a sensitivity analysis.
+DROP_COLS = ["PoliceReportFiled", "NumberOfSuppliments", "RepNumber"]
 
 
 def drop_cols(X, cols=None):
