@@ -8,7 +8,7 @@ Goal: build a fraud model on `carclaims.csv` (15,420 insurance claims, 33 column
 - `data/raw/carclaims.csv`: original file, never edited.
 - `src/`: reusable code (audit, preprocessing, models).
 - `reports/`: written findings.
-- `notebooks/`: experiments (added later).
+- `notebooks/`: experiments, numbered 01 to 12 in reading order (12 scores the locked test set and must not be run again).
 
 ## Roadmap
 
@@ -18,10 +18,10 @@ Goal: build a fraud model on `carclaims.csv` (15,420 insurance claims, 33 column
 | 1 | Problem framing ([`reports/problem_framing.md`](reports/problem_framing.md)), costs are illustrative | Draft |
 | 2 | Evidence: imbalance, confidence intervals and chi-squared tests (notebook 02), results in [`reports/evidence.md`](reports/evidence.md) | Done |
 | 3 | Cleaning code and evaluation protocol (`src/`) | Done |
-| 4 | Model comparison: Logistic Regression, SVM, XGBoost, stacking, PyTorch MLP | Started (SVM notebook 04, XGBoost notebook 06, MLP notebook 07, stacking notebook 10) |
+| 4 | Model comparison: Logistic Regression, SVM, XGBoost, stacking, PyTorch MLP; final evaluation on the locked test set | Done (SVM notebook 04, XGBoost notebook 06, MLP notebook 07, stacking notebook 10; locked test set scored once, notebook 12) |
 | 5 | Decision: calibration, threshold, weak slices, time check | Done (notebook 05; time check, notebook 11) |
 | 6 | Explanation with SHAP | Done (notebook 09) |
-| 7 | Pipeline and MLflow (FastAPI is out of scope) | Started (`src/preprocessing.py`, `src/tracking.py`) |
+| 7 | Pipeline and MLflow (FastAPI is out of scope) | Done (`src/preprocessing.py`, `src/tracking.py`; every notebook re-run in one MLflow store) |
 | 8 | Oral defence (`reports/presentation_plan.md`) | Started |
 
 ## Reproduce
