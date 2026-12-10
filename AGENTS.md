@@ -29,7 +29,7 @@ Graded on: a fair comparison of models under one protocol (Logistic Regression, 
 
 - Write everything in English: code, comments, notebooks, commit messages.
 - One branch per task, merged through a Pull Request with "Create a merge commit" (not squash: individual history is graded).
-- Commit notebooks without outputs. Use `git add <file>`, never `git add .`.
+- Commit notebooks without outputs (only the read-only copies in `executed/` keep theirs). Use `git add <file>`, never `git add .`.
 - Keep new documentation short. Do not add planning files unless asked.
 - The raw data is read-only. Cleaning lives in code, never in an edited copy of the CSV.
 - Protocol shared by every model: locked test set of 20% (`random_state=42`, stratified) that is never used to choose a model; `StratifiedKFold(5, shuffle=True, random_state=42)` on the rest; metric Average Precision.
