@@ -9,6 +9,7 @@ Goal: build a fraud model on `carclaims.csv` (15,420 insurance claims, 33 column
 - `src/`: reusable code (audit, preprocessing, models).
 - `reports/`: written findings.
 - `notebooks/`: experiments, numbered 01 to 12 in reading order (12 scores the locked test set and must not be run again).
+- `executed/`: notebooks 01 to 11 with their outputs (figures and tables) from the final run, to read on GitHub.
 
 ## Roadmap
 
@@ -26,7 +27,7 @@ Goal: build a fraud model on `carclaims.csv` (15,420 insurance claims, 33 column
 
 ## Reproduce
 
-**You do not need to run anything to read the results.** Every notebook states its numbers in its text, and the final run is summarised in `AGENTS.md`.
+**You do not need to run anything to read the results.** Every notebook states its numbers in its text, [`executed/`](executed/) shows notebooks 01 to 11 with their figures and tables, and the final run is summarised in `AGENTS.md`.
 
 ```bash
 python -m venv .venv
